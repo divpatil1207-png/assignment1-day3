@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admission | Sunbeam Institute</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">
+      <span class="logo">S</span>
+      <span><h1>Sunbeam Institute</h1><p>Excellence in IT Education</p></span>
+    </a>
+    <nav>
+      <a href="index.html">Home</a><a href="about.html">About Us</a>
+      <a href="courses.html">Courses</a><a href="admission.html">Admission</a>
+      <a href="contact.html">Contact</a><a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2 class="section-title">Admission Enquiry</h2>
+      <p class="section-intro">Send an enquiry about a course.</p>
+      <form class="form-box">
+        <div class="form-field">
+          <label for="name">Full Name</label>
+          <input id="name" type="text" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-field">
+          <label for="email">Email Address</label>
+          <input id="email" type="email" placeholder="Enter your email" required>
+        </div>
+        <div class="form-field">
+          <label for="phone">Phone Number</label>
+          <input id="phone" type="tel" placeholder="Enter your phone number" required>
+        </div>
+        <div class="form-field">
+          <label for="course">Select Course</label>
+          <select id="course" required>
+            <option value="">-- Select a course --</option>
+            <option>PG-DAC</option>
+            <option>PG-DBDA</option>
+            <option>PG-DESD</option>
+            <option>PG-DITISS</option>
+            <option>PG-DAI</option>
+            <option>PG-DMC</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="address">Address</label>
+          <textarea id="address" placeholder="Enter your address" required></textarea>
+        </div>
+        <button class="button" type="submit">Submit Enquiry</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Sunbeam Institute | +91 82828 29806 | siit@sunbeaminfo.com</p>
+  </footer>
+</body>
+</html>
