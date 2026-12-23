@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Counter Application</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f3f6fb;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .counter-box {
+      max-width: 550px;
+      margin: 0 auto;
+      padding: 30px;
+      background-color: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px #0002;
+    }
+
+    #count {
+      margin: 25px 0;
+      font-size: 80px;
+      font-weight: bold;
+      color: black;
+    }
+
+    button {
+      margin: 6px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover { opacity: 0.85; }
+    .decrement { background-color: #d93025; }
+    .increment { background-color: #188038; }
+    .reset { background-color: #606770; }
+
+    .examples {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 30px auto 0;
+      max-width: 550px;
+    }
+
+    .example {
+      flex: 1;
+      padding: 18px 10px;
+      background-color: white;
+      border: 1px solid #dfe5ee;
+      border-radius: 12px;
+      box-shadow: 0 3px 8px #0001;
+    }
+
+    .example-value {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 36px;
+      font-weight: bold;
+    }
+
+    .positive { color: green; }
+    .negative { color: red; }
+    .zero { color: black; }
+
+    @media (max-width: 480px) {
+      .examples { gap: 8px; }
+      .example { padding: 14px 5px; }
+      .example-value { font-size: 28px; }
+      .example-label { font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="counter-box">
+    <h1>Counter Application</h1>
+    <div id="count">0</div>
+
+    <button class="decrement" onclick="changeCount(-1)">− Decrement</button>
+    <button class="increment" onclick="changeCount(1)">+ Increment</button>
+    <button class="reset" onclick="resetCount()">Reset</button>
+  </main>
+
+  <section class="examples" aria-label="Counter value examples">
+    <div class="example">
+      <span id="positiveValue" class="example-value positive">—</span>
+      <span class="example-label">Positive Value</span>
+    </div>
+    <div class="example">
+      <span id="negativeValue" class="example-value negative">—</span>
+      <span class="example-label">Negative Value</span>
+    </div>
+    <div class="example">
+      <span id="zeroValue" class="example-value zero">0</span>
+      <span class="example-label">Zero Value</span>
+    </div>
+  </section>
+
+  <script>
+    let count = 0;
+
+    function updateDisplay() {
+      const counter = document.getElementById("count");
+
+      counter.textContent = count;
+
+      if (count > 0) {
+        counter.style.color = "green";
+      } else if (count < 0) {
+        counter.style.color = "red";
+      } else {
+        counter.style.color = "black";
+      }
+
+      document.getElementById("positiveValue").textContent =
+        count > 0 ? count : "—";
+
+      document.getElementById("negativeValue").textContent =
+        count < 0 ? count : "—";
+
+      document.getElementById("zeroValue").textContent =
+        count === 0 ? count : "—";
+    }
+
+    function changeCount(amount) {
+      count += amount;
+      updateDisplay();
+    }
+
+    function resetCount() {
+      count = 0;
+      updateDisplay();
+    }
+  </script>
+</body>
+</html>

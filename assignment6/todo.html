@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 30px 16px;
+      font-family: Arial, sans-serif;
+      background: #f4f3fc;
+      color: #17172b;
+    }
+
+    .app {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 30px;
+      background: white;
+      border: 1px solid #ddd8f4;
+      border-radius: 22px;
+      box-shadow: 0 8px 25px #4b35a51a;
+    }
+
+    h1 {
+      margin: 0 0 28px;
+      text-align: center;
+      font-size: 36px;
+      color: #202044;
+    }
+
+    .task-form {
+      display: flex;
+      gap: 14px;
+    }
+
+    #taskInput {
+      flex: 1;
+      min-width: 0;
+      padding: 14px 16px;
+      border: 2px solid #d4d7df;
+      border-radius: 10px;
+      font-size: 17px;
+    }
+
+    #taskInput:focus {
+      outline: 3px solid #c9b8ff;
+      border-color: #7040d8;
+    }
+
+    button { font: inherit; cursor: pointer; }
+
+    .add-button {
+      padding: 13px 20px;
+      border: 0;
+      border-radius: 10px;
+      color: white;
+      background: #7138d4;
+      font-weight: bold;
+    }
+
+    .add-button:hover { background: #5c2db4; }
+
+    .message {
+      min-height: 22px;
+      margin: 8px 0 0;
+      color: #bd2828;
+      font-size: 14px;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 12px 0 22px;
+    }
+
+    .summary-card {
+      padding: 16px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .total-card { color: #184b9e; background: #e5f2ff; }
+    .completed-card { color: #17672b; background: #e7f7e9; }
+
+    #taskList {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .task {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      border: 1px solid #dedfe4;
+      border-radius: 12px;
+      background: white;
+    }
+
+    .task.completed {
+      border-color: #d4ebd6;
+      background: #e8f7e9;
+    }
+
+    .task-checkbox {
+      width: 21px;
+      height: 21px;
+      accent-color: #1769e0;
+      cursor: pointer;
+    }
+
+    .task-text {
+      flex: 1;
+      overflow-wrap: anywhere;
+      font-size: 18px;
+    }
+
+    .task.completed .task-text {
+      color: #59635b;
+      text-decoration: line-through;
+    }
+
+    .delete-button {
+      padding: 9px 12px;
+      border: 0;
+      border-radius: 8px;
+      color: white;
+      background: #d93025;
+      font-size: 14px;
+    }
+
+    .delete-button:hover { background: #b9231b; }
+
+    @media (max-width: 560px) {
+      .app { padding: 22px 16px; }
+      h1 { font-size: 30px; }
+      .task-form { flex-direction: column; gap: 9px; }
+      .add-button { min-height: 48px; }
+      .summary { gap: 8px; }
+      .summary-card { padding: 13px 6px; font-size: 15px; }
+      .task { gap: 9px; padding: 11px 9px; }
+      .task-text { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <h1>☑ To-Do List</h1>
+
+    <form class="task-form" id="taskForm">
+      <input
+        id="taskInput"
+        type="text"
+        placeholder="Enter a task..."
+        aria-label="Enter a task"
+      >
+      <button class="add-button" type="submit">+ Add Task</button>
+    </form>
+
+    <p class="message" id="message" aria-live="polite"></p>
+
+    <section class="summary" aria-label="Task totals">
+      <div class="summary-card total-card">
+        Total Tasks: <span id="totalTasks">0</span>
+      </div>
+      <div class="summary-card completed-card">
+        Completed: <span id="completedTasks">0</span>
+      </div>
+    </section>
+
+    <ul id="taskList" aria-label="Tasks"></ul>
+  </main>
+
+  <script>
+    let tasks = [
+      { text: "Learn HTML", completed: true },
+      { text: "Practice CSS", completed: true },
+      { text: "Build JavaScript Projects", completed: false },
+      { text: "Revise DOM Manipulation", completed: false }
+    ];
+
+    const taskForm = document.getElementById("taskForm");
+    const taskInput = document.getElementById("taskInput");
+    const taskList = document.getElementById("taskList");
+    const message = document.getElementById("message");
+
+    function showTasks() {
+      taskList.innerHTML = "";
+
+      tasks.forEach((task, index) => {
+        const item = document.createElement("li");
+        item.className = task.completed ? "task completed" : "task";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.className = "task-checkbox";
+        checkbox.checked = task.completed;
+        checkbox.setAttribute("aria-label", "Mark task as completed");
+
+        checkbox.addEventListener("change", () => {
+          tasks[index].completed = checkbox.checked;
+          showTasks();
+        });
+
+        const taskText = document.createElement("span");
+        taskText.className = "task-text";
+        taskText.textContent = task.text;
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "delete-button";
+        deleteButton.type = "button";
+        deleteButton.textContent = "Delete";
+        deleteButton.setAttribute("aria-label", "Delete " + task.text);
+
+        deleteButton.addEventListener("click", () => {
+          tasks.splice(index, 1);
+          showTasks();
+        });
+
+        item.append(checkbox, taskText, deleteButton);
+        taskList.appendChild(item);
+      });
+
+      const completedCount = tasks.filter(task => task.completed).length;
+      document.getElementById("totalTasks").textContent = tasks.length;
+      document.getElementById("completedTasks").textContent = completedCount;
+    }
+
+    taskForm.addEventListener("submit", event => {
+      event.preventDefault();
+
+      const newTask = taskInput.value.trim();
+
+      if (newTask === "") {
+        message.textContent = "Please enter a task.";
+        taskInput.focus();
+        return;
+      }
+
+      tasks.push({ text: newTask, completed: false });
+      taskInput.value = "";
+      message.textContent = "";
+      showTasks();
+      taskInput.focus();
+    });
+
+    showTasks();
+  </script>
+</body>
+</html>
